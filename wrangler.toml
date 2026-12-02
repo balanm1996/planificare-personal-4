@@ -10,5 +10,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "planificare_personal_4"
-database_id = "INLOCUIESTE_CU_ID_D1"
+database_id = "20e7d34f-3b8c-4dcf-9ac1-2c698e5305f7"
 migrations_dir = "migrations"
