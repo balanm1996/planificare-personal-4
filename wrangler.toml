@@ -1,0 +1,14 @@
+name = "planificare-personal-4"
+main = "src/worker.js"
+compatibility_date = "2026-11-15"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "planificare_personal_4"
+database_id = "INLOCUIESTE_CU_ID_D1"
+migrations_dir = "migrations"
