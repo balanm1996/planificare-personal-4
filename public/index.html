@@ -568,11 +568,11 @@ function render(){
  head+=cell('th','Z','sum')+cell('th','N','sum')+cell('th','Ore +','sum')+cell('th','SDSL','sum')+'</tr>';
  let rows='',totalOver=0;
  for(const p of ordered()){
- const v=summaries(p,dates),pn=personNorm(p,dates,norm),diff=v.h-pn,editable=canEditPerson(p.id);
+ const v=summaries(p,dates),pn=personNorm(p,dates,norm),diff=v.h-pn,editable=canEditPerson(p.id);let row='';
  totalOver+=Math.max(0,diff);
- rows+=cell('td','<b>'+esc(p.name)+'</b>','name');
- for(const iso of dates){const c=code(p,iso),modified=!!data.changes[p.id+'|'+iso];rows+=cell('td',c==='E'?'8':c,'shift '+c+(editable?'':' readonly')+(dayType(iso)!=='normal'?' red-day':''),'data-id="'+p.id+'" data-date="'+iso+'" title="'+esc(p.name)+' • '+iso+'" style="'+(modified?'box-shadow:inset 0 -3px #305d93':'')+'"')}
- rows+=cell('td',countShifts(p,dates,'Z'),'sum')+cell('td',countShifts(p,dates,'N'),'sum')+cell('td',(diff>0?'+':'')+diff,'sum'+(diff<0?' underhours':diff>0?' overhours':''))+cell('td',v.sd+'/'+Number(limit.toFixed(1)),'sum'+(v.sd>limit?' overhours':''));rows='<tr>'+rows+'</tr>';
+ row+=cell('td','<b>'+esc(p.name)+'</b>','name');
+ for(const iso of dates){const c=code(p,iso),modified=!!data.changes[p.id+'|'+iso];row+=cell('td',c==='E'?'8':c,'shift '+c+(editable?'':' readonly')+(dayType(iso)!=='normal'?' red-day':''),'data-id="'+p.id+'" data-date="'+iso+'" title="'+esc(p.name)+' • '+iso+'" style="'+(modified?'box-shadow:inset 0 -3px #305d93':'')+'"')}
+ row+=cell('td',countShifts(p,dates,'Z'),'sum')+cell('td',countShifts(p,dates,'N'),'sum')+cell('td',(diff>0?'+':'')+diff,'sum'+(diff<0?' underhours':diff>0?' overhours':''))+cell('td',v.sd+'/'+Number(limit.toFixed(1)),'sum'+(v.sd>limit?' overhours':''));rows+='<tr>'+row+'</tr>';
  }
  $('grid').innerHTML='<thead>'+head+'</thead><tbody>'+rows+'</tbody>';
  $('stats').innerHTML='<div class="stat"><span class="muted">Normă lunară</span><b>'+norm+' h</b></div><div class="stat"><span class="muted">Ore peste normă (planificate)</span><b>+'+totalOver+' h</b></div><div class="stat"><span class="muted">Plafon SDSL ('+data.cap+'%)</span><b>'+Number(limit.toFixed(1))+' h</b></div>';
@@ -584,7 +584,7 @@ $('overtimePanel').addEventListener('click',e=>{
  const id=Number(button.dataset.savehours);if(!canEditPerson(id))return;
  const root=button.closest('.balanceCard'),start=root.querySelector('[data-startmonth]').value;
  const hours=Number(root.querySelector('[data-initial]').value),used=Number(root.querySelector('[data-used]').value);
- if(!/^20\\d{2}-(0[1-9]|1[0-2])$/.test(start)||![hours,used].every(x=>Number.isFinite(x)&&x>=0&&x<=100000)){alert('Introdu o lună și un număr de ore valid.');return}
+ if(!/^20\d{2}-(0[1-9]|1[0-2])$/.test(start)||![hours,used].every(x=>Number.isFinite(x)&&x>=0&&x<=100000)){alert('Introdu o lună și un număr de ore valid.');return}
  data.initialBalances[String(id)]={month:start,hours};
  data.usedAdjustments[id+'|'+$('month').value]=used;
  render();cloudStatus('Sold actualizat • salvare în curs');
