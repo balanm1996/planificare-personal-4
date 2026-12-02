@@ -15,9 +15,43 @@ header{padding:14px 18px}header h1{font-size:21px}header small{font-size:12px}.w
 </style><style>
 .auth-screen{position:fixed;inset:0;z-index:1000;background:#f2f5fa;display:flex;align-items:center;justify-content:center;padding:18px}.auth-screen[hidden],#mainApp[hidden],#setupLabel[hidden]{display:none!important}.auth-panel{width:min(400px,100%);background:#fff;padding:28px;border-radius:16px;box-shadow:0 12px 40px #182b471d;display:grid;gap:14px}.auth-panel h2{margin:0}.auth-panel p{margin:0;color:#586b83;font-size:14px}.auth-panel label{display:grid;gap:5px;font-weight:600}.auth-panel input{width:100%;padding:12px}.auth-panel button{padding:12px}#authError{color:#b91c1c!important;font-weight:600}#cloudStatus{font-size:12px;color:#465974;padding:6px 10px}#cloudStatus.warn{color:#b91c1c;font-weight:700}#cloudStatus.ok{color:#21683f}footer{display:none!important}#schedule .help{display:none!important}
 </style><style id="simpleUi">
-.wrap{max-width:none;padding:10px 12px}.bar{margin:6px 0}.monthNav{display:flex;align-items:end;gap:6px;margin-right:auto}.monthNav button{font-size:23px;min-width:36px;padding:4px 10px}.monthNav input{width:166px}#schedule .card{padding:7px;margin:6px 0}.scroll{max-height:none;overflow-x:auto}#grid{width:100%;table-layout:fixed}#grid th,#grid td{min-width:0!important}#grid th.name,#grid td.name{min-width:128px!important;width:128px!important;max-width:128px!important;padding:5px 3px;white-space:normal;font-size:10px}#grid th.day{font-size:10px;height:31px}#grid th.day small{font-size:8px}#grid td.shift{height:42px;font-size:11px}#grid th.sum,#grid td.sum{width:46px!important;font-size:10px;padding:2px!important;white-space:normal}#grid td.shift.readonly{cursor:default;color:#53657a}#grid td.shift.readonly:hover{outline:none}#schedule .legend{gap:4px;font-size:11px}#schedule .legend span{padding:3px 4px}#bulkPanel{margin:8px 0}#stats{display:flex;gap:7px;margin:8px 0}#stats .stat{min-width:105px;flex:1;padding:8px}#stats .stat b{font-size:18px}.balances{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.balanceCard{border:1px solid #dfe6ef;background:#fff;border-radius:10px;padding:11px;min-width:0}.balanceCard h3{margin:0 0 7px;font-size:13px}.balanceCard .numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.balanceCard .numbers span{font-size:11px;color:#52637b}.balanceCard .numbers b{display:block;color:#182a44;font-size:17px}.balanceCard .numbers .available{color:#156a3a}.balanceCard .editHours{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}.balanceCard label{font-size:10px;color:#556780}.balanceCard input{width:100%;min-width:0;padding:5px;font-size:12px}.balanceCard button{font-size:11px;padding:7px;margin-top:5px;width:100%}.locked{opacity:.7}.shortHelp{margin:5px 0;color:#52637b;font-size:11px}#staff,#exportStatus:empty,#exportLink:empty{display:none!important}.settings.menu{padding:7px 10px}.settings.menu>summary{font-size:12px}#cloudStatus{padding:3px 0;font-size:11px}
-@media(max-width:1050px){.balances{grid-template-columns:repeat(2,1fr)}#grid th.name,#grid td.name{min-width:100px!important;width:100px!important;max-width:100px!important}#grid td.shift{font-size:9px}#grid th.day{font-size:9px}}
-@media(max-width:650px){header{padding:10px}header h1{font-size:17px}.wrap{padding:5px}#grid th.name,#grid td.name{min-width:64px!important;width:64px!important;max-width:64px!important;font-size:8px}#grid td.shift{font-size:8px;height:29px}#grid th.day{font-size:8px}#grid th.day small{display:none}#grid th.sum,#grid td.sum{width:31px!important;font-size:8px}.balances{grid-template-columns:1fr}#schedule .legend{display:none}.monthNav input{width:145px}}
+/* Readable calendar: return to original table width and horizontal scrolling. */
+.wrap{max-width:1450px;padding:12px}
+.scroll{overflow:auto;max-height:68vh}
+#grid{width:max-content;min-width:100%;table-layout:auto}
+#grid th.name,#grid td.name{min-width:196px;max-width:196px;width:196px;white-space:nowrap;font-size:12px}
+#grid th.day{min-width:35px;font-size:12px;height:39px}
+#grid th.day small{display:inline;font-size:10px}
+#grid td.shift{min-width:35px;height:37px;font-size:12px}
+#grid th.sum,#grid td.sum{min-width:55px;width:auto;font-size:12px;padding:4px 7px;white-space:nowrap}
+#grid td.shift.readonly{cursor:default}
+#grid td.shift.readonly:hover{outline:none}
+.monthNav{display:flex;align-items:end;gap:6px;margin-right:auto}
+.monthNav button{font-size:21px;padding:5px 11px}
+.monthNav input{width:160px}
+.settings.menu{padding:9px 12px}
+#schedule .card{padding:10px}
+.balances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}
+.balanceCard{background:white;border:1px solid #dfe6ef;border-radius:10px;padding:12px}
+.balanceCard h3{margin:0 0 7px;font-size:14px}
+.balanceCard .numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.balanceCard .numbers span{font-size:12px;color:#52637b}
+.balanceCard .numbers b{display:block;color:#182a44;font-size:18px}
+.balanceCard .numbers .available{color:#156a3a}
+.balanceCard .editHours{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.balanceCard label{font-size:11px;color:#556780}
+.balanceCard input{width:100%;min-width:0;padding:7px}
+.balanceCard button{width:100%;margin-top:7px}
+.locked{opacity:.75}
+#preferencesMenu[open]{display:block}
+#preferencesMenu .settings{margin-top:10px}
+#staff{display:none!important}
+@media(max-width:750px){
+ .wrap{padding:8px}
+ .balances{grid-template-columns:1fr}
+ #grid th.name,#grid td.name{min-width:145px;max-width:145px;width:145px}
+ .monthNav input{width:145px}
+}
 </style></head><body><header><h1>Planificare personal</h1><small>Badiu • Balan • Donose • Miron</small><span id="accountBar" class="noprint" style="float:right;font-size:12px"></span></header><div id="authScreen" class="auth-screen"><form id="authForm" class="auth-panel"><h2 id="authTitle">Autentificare</h2><p id="authHint">Intră cu numele de utilizator și parola.</p><label>Utilizator<input id="authUser" required autocomplete="username" maxlength="60"></label><label>Parolă<input id="authPassword" type="password" required autocomplete="current-password" minlength="10"></label><label id="setupLabel" hidden>Cheia de configurare (administrator)<input id="setupKey" type="password" autocomplete="off"></label><button id="authSubmit" type="submit">Intră în aplicație</button><p role="alert" id="authError"></p></form></div><main class="wrap" id="mainApp" hidden><div id="cloudStatus" class="noprint" role="status">Se conectează...</div><div class="bar noprint" id="mainToolbar">
 <div class="monthNav"><button type="button" class="secondary" id="monthPrev" title="Luna anterioară">‹</button><label>Luna <input type="month" id="month" min="2026-01" max="2032-12"></label><button type="button" class="secondary" id="monthNext" title="Luna următoare">›</button></div>
 <details class="settings menu"><summary>Exportă</summary><div class="bar">
@@ -28,9 +62,9 @@ header{padding:14px 18px}header h1{font-size:21px}header small{font-size:12px}.w
 </div></details>
 <details class="settings menu" id="preferencesMenu"><summary>Setări</summary><div class="bar">
 <label>Plafon SDSL (%) <input id="cap" type="number" min="0" max="100" step="1" value="40" style="width:82px"></label>
-</div><small>Soldurile inițiale și compensările se modifică în panoul de ore de sub tabel.</small></details>
+</div><details class="settings" id="hoursSettings"><summary>Ore suplimentare și solduri</summary><div id="overtimePanel" class="balances"></div></details></details>
 <div style="display:none" aria-hidden="true"><button id="scheduleBtn">Afișează</button><button id="staffBtn">Personal</button><button id="restoreTeamsBtn">Reset</button><div id="teamControls"><button data-team-toggle="4">Tura 4</button></div><button id="activateAllBtn">Activare</button><button id="backupBtn">Backup</button><input id="importFile" type="file"></div>
-</div><div id="exportStatus" role="status" style="margin:10px 0;font-weight:600"></div><div id="exportLink" style="margin:4px 0"></div><div id="schedule"><details class="settings noprint" id="bulkPanel"><summary>Modifică mai multe zile (CO / R / L)</summary><div class="bar"><label>Lucrător<select id="bulkPerson"></select></label><label>De la<input type="date" id="bulkStart"></label><label>Până la (inclusiv)<input type="date" id="bulkEnd"></label><label>Cod<select id="bulkCode"><option value="CO">CO – Concediu</option><option value="R">R – Recuperare</option><option value="L">L – Liber</option></select></label><button type="button" id="bulkApply">Aplică pe interval</button><button type="button" class="secondary" id="bulkClear">Revino la programul automat</button></div><p id="bulkStatus" role="status" style="font-weight:700;color:#17603c;padding:7px 0"></p><p class="help">Selectează lucrătorul și intervalul. Pentru R se modifică numai zilele cu Z sau N; zilele L sunt omise. Pentru CO și R, turele Z/N sunt anulate complet.</p></details><div class="stats" id="stats"></div><div id="overtimePanel" class="balances"></div><div class="card"><div class="legend"><span class="Z">Z – Zi 07–19</span><span class="N">N – Noapte 19–07</span><span class="E">8 – 8 ore</span><span class="L">L – Liber</span><span class="CO">CO – Concediu</span><span class="R">R – Recuperare</span><span class="A">A – Altă absență</span></div><p class="shortHelp">Apasă pe o zi pentru modificare. Fiecare coleg își poate modifica doar propriul program.</p><div class="scroll"><table id="grid"></table></div></div></div><section id="staff" class="card"><h2>Personal și repartizare</h2><div class="scroll" style="max-height:75vh"><table id="staffTable"></table></div></section><footer>Planificare personal • 4 lucrători</footer></main><div class="modalbg" id="overlay"><div class="modal"><h3 id="modalTitle"></h3><div class="help" id="modalDesc"></div><div class="choices" id="choices"></div><div style="display:flex;gap:8px;justify-content:end"><button class="secondary" id="resetCell">Revino la automat</button><button class="secondary" id="closeModal">Închide</button></div></div></div><script>
+</div><div id="exportStatus" role="status" style="margin:10px 0;font-weight:600"></div><div id="exportLink" style="margin:4px 0"></div><div id="schedule"><details class="settings noprint" id="bulkPanel"><summary>Modifică mai multe zile (CO / R / L)</summary><div class="bar"><label>Lucrător<select id="bulkPerson"></select></label><label>De la<input type="date" id="bulkStart"></label><label>Până la (inclusiv)<input type="date" id="bulkEnd"></label><label>Cod<select id="bulkCode"><option value="CO">CO – Concediu</option><option value="R">R – Recuperare</option><option value="L">L – Liber</option></select></label><button type="button" id="bulkApply">Aplică pe interval</button><button type="button" class="secondary" id="bulkClear">Revino la programul automat</button></div><p id="bulkStatus" role="status" style="font-weight:700;color:#17603c;padding:7px 0"></p><p class="help">Selectează lucrătorul și intervalul. Pentru R se modifică numai zilele cu Z sau N; zilele L sunt omise. Pentru CO și R, turele Z/N sunt anulate complet.</p></details><div class="stats" id="stats"></div><div class="card"><div class="legend"><span class="Z">Z – Zi 07–19</span><span class="N">N – Noapte 19–07</span><span class="E">8 – 8 ore</span><span class="L">L – Liber</span><span class="CO">CO – Concediu</span><span class="R">R – Recuperare</span><span class="A">A – Altă absență</span></div><p class="shortHelp">Apasă pe o zi pentru modificare. Fiecare coleg își poate modifica doar propriul program.</p><div class="scroll"><table id="grid"></table></div></div></div><section id="staff" class="card"><h2>Personal și repartizare</h2><div class="scroll" style="max-height:75vh"><table id="staffTable"></table></div></section><footer>Planificare personal • 4 lucrători</footer></main><div class="modalbg" id="overlay"><div class="modal"><h3 id="modalTitle"></h3><div class="help" id="modalDesc"></div><div class="choices" id="choices"></div><div style="display:flex;gap:8px;justify-content:end"><button class="secondary" id="resetCell">Revino la automat</button><button class="secondary" id="closeModal">Închide</button></div></div></div><script>
 'use strict';const KEY='centru-planificare-4-lucratori-v1';const anchor=Date.UTC(2026,10,11);const INITIAL_NAMES=["BADIU CAROL","BALAN COSMIN","DONOSE ANDREI","MIRON GABRIELA"];
 const initialGroups={4:[1,2,3,4]};
 function defaultData(){return {people:INITIAL_NAMES.map((name,i)=>({id:i+1,name,active:true,group:'4'})),changes:{},cap:40}}
@@ -577,7 +611,9 @@ function render(){
  $('grid').innerHTML='<thead>'+head+'</thead><tbody>'+rows+'</tbody>';
  $('stats').innerHTML='<div class="stat"><span class="muted">Normă lunară</span><b>'+norm+' h</b></div><div class="stat"><span class="muted">Ore peste normă (planificate)</span><b>+'+totalOver+' h</b></div><div class="stat"><span class="muted">Plafon SDSL ('+data.cap+'%)</span><b>'+Number(limit.toFixed(1))+' h</b></div>';
  renderBalances(dates);
- if(cloudUser?.role!=='admin'){$('preferencesMenu').style.display='none'}else{$('preferencesMenu').style.display=''}
+ const capSetting=$('cap').closest('label');
+ if(capSetting)capSetting.style.display=cloudUser?.role==='admin'?'grid':'none';
+ $('preferencesMenu').style.display='';
 }
 $('overtimePanel').addEventListener('click',e=>{
  const button=e.target.closest('button[data-savehours]');if(!button)return;
