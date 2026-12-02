@@ -20,7 +20,7 @@ if(path==='/api/setup'&&req.method==='POST'){
  const n=await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();if(n.n>0)return fail('Administratorul este deja configurat',403);if(!env.ADMIN_SETUP_KEY||env.ADMIN_SETUP_KEY.length<24)return fail('Cheia de configurare nu este setată în Cloudflare',503);
  const b=await json(req);if(!same(b.setupKey,env.ADMIN_SETUP_KEY))return fail('Cheie de configurare invalidă',403);
  if(!/^[a-zA-Z0-9._-]{3,60}$/.test(b.username||'')||typeof b.password!=='string'||b.password.length<12||b.password.length>200)return fail('Utilizator invalid sau parola are sub 12 caractere');
- const id=crypto.randomUUID(),salt=b64(bytes(16)),iter=240000,hash=await passwordHash(b.password,salt,iter);
+ const id=crypto.randomUUID(),salt=b64(bytes(16)),iter=100000,hash=await passwordHash(b.password,salt,iter);
  try{await env.DB.prepare('INSERT INTO users (id,username,salt,iterations,password_hash,role) VALUES (?,?,?,?,?,?)').bind(id,b.username.toLowerCase(),salt,iter,hash,'admin').run()}catch{return fail('Contul a fost configurat deja',409)}
  return createSession(env,id,b.username.toLowerCase(),'admin');
 }
@@ -31,7 +31,7 @@ if(path==='/api/login'&&req.method==='POST'){
  const b=await json(req);if(typeof b.username!=='string'||typeof b.password!=='string'||b.password.length>200)return fail('Date de autentificare invalide',401);
  const username=b.username.trim().toLowerCase();const user=await env.DB.prepare('SELECT * FROM users WHERE username=?').bind(username).first();
  // Compute a hash even for missing users, preventing cheap username enumeration.
- const salt=user?.salt||b64(bytes(16));const h=await passwordHash(b.password,salt,user?.iterations||240000);
+ const salt=user?.salt||b64(bytes(16));const h=await passwordHash(b.password,salt,user?.iterations||100000);
  if(!user||!same(h,user.password_hash)){
  await env.DB.prepare('INSERT INTO login_limits(bucket,attempts,expires_at) VALUES(?,?,?) ON CONFLICT(bucket) DO UPDATE SET attempts=CASE WHEN expires_at<? THEN 1 ELSE attempts+1 END,expires_at=CASE WHEN expires_at<? THEN ? ELSE expires_at END').bind(key,1,now+900000,now,now,now+900000).run();
  return fail('Utilizator sau parolă incorectă',401);
@@ -56,16 +56,16 @@ if(path==='/api/password'&&req.method==='POST'){
  const b=await json(req);if(typeof b.oldPassword!=='string'||typeof b.newPassword!=='string'||b.newPassword.length<12||b.newPassword.length>200)return fail('Parola nouă trebuie să aibă minimum 12 caractere');
  const row=await env.DB.prepare('SELECT salt,iterations,password_hash FROM users WHERE id=?').bind(user.id).first();
  const h=await passwordHash(b.oldPassword,row.salt,row.iterations);if(!same(h,row.password_hash))return fail('Parola curentă este incorectă',403);
- const salt=b64(bytes(16)),hash=await passwordHash(b.newPassword,salt,240000);
- await env.DB.prepare('UPDATE users SET salt=?,iterations=?,password_hash=? WHERE id=?').bind(salt,240000,hash,user.id).run();
+ const salt=b64(bytes(16)),hash=await passwordHash(b.newPassword,salt,100000);
+ await env.DB.prepare('UPDATE users SET salt=?,iterations=?,password_hash=? WHERE id=?').bind(salt,100000,hash,user.id).run();
  await env.DB.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash!=?').bind(user.id,await digest(sessionToken(req))).run();
  return ok({ok:true});
 }
 if(path==='/api/users'&&req.method==='POST'){
  if(user.role!=='admin')return fail('Doar administratorul poate adăuga conturi',403);const b=await json(req);
  if(!/^[a-zA-Z0-9._-]{3,60}$/.test(b.username||'')||typeof b.password!=='string'||b.password.length<12||b.password.length>200||!['admin','user'].includes(b.role))return fail('Date invalide; parola trebuie să aibă minimum 12 caractere');
- const salt=b64(bytes(16)),hash=await passwordHash(b.password,salt,240000);
- try{await env.DB.prepare('INSERT INTO users (id,username,salt,iterations,password_hash,role) VALUES (?,?,?,?,?,?)').bind(crypto.randomUUID(),b.username.toLowerCase(),salt,240000,hash,b.role).run()}catch{return fail('Numele de utilizator există deja',409)}return ok({ok:true},201);
+ const salt=b64(bytes(16)),hash=await passwordHash(b.password,salt,100000);
+ try{await env.DB.prepare('INSERT INTO users (id,username,salt,iterations,password_hash,role) VALUES (?,?,?,?,?,?)').bind(crypto.randomUUID(),b.username.toLowerCase(),salt,100000,hash,b.role).run()}catch{return fail('Numele de utilizator există deja',409)}return ok({ok:true},201);
 }
 return fail('Ruta nu există',404);
 }
