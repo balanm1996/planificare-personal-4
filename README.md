@@ -13,13 +13,15 @@ Aplicație separată de planificarea originală. Păstrează cele patru persoane
 7. La prima deschidere introdu utilizatorul de administrator, o parolă de minimum 12 caractere și cheia de inițializare. Ulterior, administratorul creează utilizatorii colegilor prin butonul **Utilizatori**.
 8. În Cloudflare > Workers & Pages > Worker > Settings > Builds, conectează repository-ul GitHub. Configură deploy pe `main`, cu comanda `npm run deploy` și install `npm ci` (sau `npm install`). Leagă corect D1/secretul în proiect. Odată conectată integrarea, actualizările din GitHub pot redeploya Worker-ul automat.
 
-Important: cheia de configurare trebuie ștearsă din secrete după crearea administratorului (`wrangler secret delete ADMIN_SETUP_KEY`). Recuperarea contului și resetarea parolei necesită încă un flux IT separat.
+Important: cheia de configurare trebuie ștearsă din secrete după crearea administratorului (`wrangler secret delete ADMIN_SETUP_KEY`). Dacă administratorul pierde toate sesiunile și uită parola, recuperarea rămâne un flux separat, controlat prin accesul autorizat la Cloudflare (nu există resetare publică).
 
 ## Autentificare și protecție
 
 - Nume utilizator + parolă. Parola este derivată folosind PBKDF2/SHA-256 și salt aleator; nu este stocată în clar.
 - Sesiunea este păstrată prin cookie `HttpOnly`, `Secure`, `SameSite=Lax`, valabil **maximum 90 zile**. După expirare, utilizatorul se autentifică din nou. Acest lucru nu înseamnă logare pentru totdeauna.
-- Doar administratorul poate adăuga conturi. Nu există înregistrare publică.
+- Doar administratorul poate lista, crea, redenumi, reseta parole, activa/dezactiva și asocia conturile cu lucrătorii. Nu există înregistrare publică. Conturile administratorilor nu pot fi dezactivate din panou.
+- Resetarea parolei: în **Utilizatori**, selectează contul și **Resetează parola**. Parola nouă are minimum 12 caractere; toate sesiunile contului sunt revocate, cu excepția sesiunii curente când administratorul își resetează propria parolă. Administratorul se bazează pe sesiunea deja autentificată, fără a solicita parola uitată. Protejează dispozitivele autentificate; utilizatorii obișnuiți continuă să își schimbe parola folosind parola curentă.
+- Dezactivarea oprește accesul și revocă sesiunile fără ștergerea turelor. Redenumirea păstrează asocierea contului și soldurile. Actualizarea creează automat tabela aditivă `disabled_users` dacă lipsește; nu recreează baza existentă și nu necesită o migrare manuală.
 - Planificarea este protejată de API; accesul direct la `index.html` nu oferă acces la datele din D1.
 - Modificări simultane: serverul folosește un număr de versiune. Dacă apar schimbări concurente, a doua salvare este refuzată în loc să suprascrie în tăcere.
 - Sincronizare la 15 secunde și la revenirea în fereastră, când nu există modificări locale nesalvate.
@@ -28,10 +30,12 @@ Important: cheia de configurare trebuie ștearsă din secrete după crearea admi
 
 ## Ce nu face încă
 
-- Nu are resetare proprie a parolei, MFA, audit complet pe modificări sau aprobări de acces de către administratorul instituției.
+- Nu are recuperare automată a parolei fără o sesiune de administrator activă, MFA, audit complet pe modificări sau aprobări de acces de către administratorul instituției.
 - Nu are sincronizare offline. Fără conexiune, schimbările sunt afișate ca nesalvate și nu trebuie presupus că s-au încărcat.
-- Nu este deja publicat pe Cloudflare. Sunt necesare configurarea D1, secretul și deploy-ul de către titularul contului.
+- Publicarea se face prin integrarea GitHub/Cloudflare configurată de titular sau prin `npm run deploy`.
 
 ## Dezvoltare
 
 `npm run dev` rulează Worker-ul în modul de dezvoltare, cu D1 local după aplicarea migrațiilor locale (`npx wrangler d1 migrations apply planificare_personal_4 --local`).
+
+Testele de administrare a conturilor se rulează cu `npm test` (Node.js 22.13+; utilizează SQLite local în memorie, fără acces la D1 de producție).
